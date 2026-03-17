@@ -1,0 +1,20 @@
+---
+// Layout.astro — layout with its own hoisted script (Case 2)
+import Footer from '../components/Footer.astro';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Skew Protection Repro</title>
+  </head>
+  <body>
+    <slot />
+    <Footer />
+  </body>
+</html>
+
+<script>
+  import { bootLayout } from '../scripts/layout-boot';
+  bootLayout();
+</script>

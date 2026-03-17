@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Counter from '../components/Counter.vue';
+import ComponentA from '../components/ComponentA.vue';
+import ComponentB from '../components/ComponentB.vue';
+import ComponentC from '../components/ComponentC.vue';
+---
+<Layout>
+  <h1>Skew Protection Repro</h1>
+
+  <!-- Case 1: Island hydration URLs -->
+  <h2>Case 1 – Island hydration</h2>
+  <Counter client:load />
+
+  <!-- Case 3: Multiple islands sharing a module → code-split chunks -->
+  <h2>Case 3 – Shared-chunk code splitting</h2>
+  <ComponentA client:load />
+  <ComponentB client:visible />
+  <ComponentC client:load />
+</Layout>

@@ -1,0 +1,11 @@
+---
+// Footer.astro — partial with its own hoisted script (Case 2)
+---
+<footer>
+  <p>Footer partial</p>
+</footer>
+
+<script>
+  import { initFooter } from '../scripts/footer-init';
+  initFooter();
+</script>
